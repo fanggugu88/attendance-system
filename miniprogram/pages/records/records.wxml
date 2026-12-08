@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="filters">
+    <scroll-view scroll-x class="chips">
+      <view class="chip {{courseId === null ? 'active' : ''}}" data-id="" bindtap="selectCourse">全部课程</view>
+      <view wx:for="{{courses}}" wx:key="courseId" class="chip {{courseId === item.courseId ? 'active' : ''}}"
+            data-id="{{item.courseId}}" bindtap="selectCourse">{{item.courseName}}</view>
+    </scroll-view>
+    <view class="ranges">
+      <view class="range {{range === 'all' ? 'active' : ''}}" data-range="all" bindtap="selectRange">全部</view>
+      <view class="range {{range === '7' ? 'active' : ''}}" data-range="7" bindtap="selectRange">近 7 天</view>
+      <view class="range {{range === '30' ? 'active' : ''}}" data-range="30" bindtap="selectRange">近 30 天</view>
+    </view>
+  </view>
+
+  <view class="container">
+    <view class="summary">共 {{records.length}} 条签到记录</view>
+
+    <view wx:if="{{records.length === 0}}" class="empty">
+      <view class="empty-icon">📋</view>
+      <view>暂无签到记录</view>
+    </view>
+
+    <view wx:for="{{records}}" wx:key="recordId" class="card record">
+      <view class="left">
+        <view class="course">{{item.courseName}}</view>
+        <view class="muted">{{item.teacherName}} · {{item.taskTime}}</view>
+      </view>
+      <view class="right">
+        <view class="status {{item.statusCode === 1 ? 'ok' : 'no'}}">{{item.status}}</view>
+        <view class="time">{{item.signTime || '—'}}</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,22 @@
+<view class="bind-page">
+  <view class="brand">
+    <view class="logo">勤</view>
+    <view class="title">考勤签到</view>
+    <view class="sub">微信授权登录 · 学号姓名绑定</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">学生身份绑定</view>
+    <view class="field">
+      <text class="label">学号</text>
+      <input class="input" placeholder="请输入学号" value="{{account}}" bindinput="onAccount" maxlength="30" />
+    </view>
+    <view class="field">
+      <text class="label">姓名</text>
+      <input class="input" placeholder="请输入真实姓名" value="{{name}}" bindinput="onName" maxlength="20" />
+    </view>
+    <button class="btn-primary" disabled="{{loading}}" bindtap="bind">{{loading ? '绑定中...' : '绑定并进入'}}</button>
+    <view class="tip">首次绑定将记录本机设备指纹用于防代签，同一学号仅能绑定一台设备，如需换机请联系任课教师或管理员解绑。</view>
+    <view class="demo">演示账号：学号 2023001，姓名 陈晨</view>
+  </view>
+</view>

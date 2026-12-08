@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/tasks/tasks",
+    "pages/bind/bind",
+    "pages/records/records"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#2b5876",
+    "navigationBarTitleText": "考勤签到",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f2f4f8",
+    "enablePullDownRefresh": true
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

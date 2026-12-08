@@ -1,0 +1,55 @@
+server:
+  port: 8080
+  address: 0.0.0.0
+  servlet:
+    session:
+      timeout: 120m
+
+spring:
+  application:
+    name: attendance-system
+  datasource:
+    url: jdbc:mysql://localhost:3306/attendance_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${MYSQL_USER:attendance_app}
+    password: ${MYSQL_PASSWORD:Attendance2026}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 10000
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Shanghai
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:schema.sql
+      continue-on-error: false
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  web:
+    resources:
+      cache:
+        period: 0
+
+app:
+  token-hours: 12
+  crypto-key: "attendance-system-aes-key-2026"
+  mysql-bin: "C:/Program Files/MySQL/MySQL Server 8.0/bin"
+  backup-dir: "C:/attendance-backup"
+  seed:
+    enabled: true
+
+logging:
+  level:
+    root: info
+    com.attendance: debug
+  file:
+    name: logs/attendance.log

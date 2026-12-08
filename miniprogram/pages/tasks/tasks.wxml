@@ -1,0 +1,58 @@
+<view class="page">
+  <view class="header">
+    <view class="avatar">{{user.avatarText || '生'}}</view>
+    <view class="who">
+      <view class="name">{{user.name}}</view>
+      <view class="meta">{{user.className}} · {{user.account}}</view>
+    </view>
+    <view class="logout" bindtap="logout">退出</view>
+  </view>
+
+  <view class="actions">
+    <view class="action" bindtap="goRecords">我的签到记录 ›</view>
+  </view>
+
+  <scroll-view scroll-x class="chips">
+    <view class="chip {{courseId === null ? 'active' : ''}}" data-id="" bindtap="selectCourse">全部课程</view>
+    <view wx:for="{{courses}}" wx:key="courseId" class="chip {{courseId === item.courseId ? 'active' : ''}}"
+          data-id="{{item.courseId}}" bindtap="selectCourse">{{item.courseName}}</view>
+  </scroll-view>
+
+  <view class="container">
+    <view wx:if="{{tasks.length === 0}}" class="empty">
+      <view class="empty-icon">🗓️</view>
+      <view>当前没有签到任务</view>
+      <view class="muted">老师创建签到后会显示在这里</view>
+    </view>
+
+    <view wx:for="{{tasks}}" wx:key="taskId" class="card task {{item.canSign ? 'running' : ''}}">
+      <view class="task-top">
+        <view>
+          <view class="course">{{item.courseName}}</view>
+          <view class="muted">{{item.teacherName}} · {{item.className}}</view>
+        </view>
+        <view class="state {{item.signed ? 'done' : item.taskStatus === 2 ? 'live' : ''}}">
+          {{item.signed ? '已签到' : item.taskStatus === 2 ? '进行中' : item.taskStatus === 1 ? '待开始' : '已结束'}}
+        </view>
+      </view>
+
+      <view class="task-info">
+        <text>开始 {{item.startTime}}</text>
+        <text>时长 {{item.duration}} 分钟</text>
+      </view>
+
+      <view wx:if="{{item.taskStatus === 2 && !item.signed}}" class="countdown">
+        剩余签到时间 {{item.remainingText}}
+      </view>
+
+      <view class="task-foot">
+        <text class="muted">已签到 {{item.signedCount}}/{{item.totalCount}} 人</text>
+        <button wx:if="{{!item.signed}}" class="btn-primary mini" disabled="{{!item.canSign}}"
+                data-id="{{item.taskId}}" bindtap="sign">
+          {{item.canSign ? '一键签到' : (item.taskStatus === 3 ? '已结束' : item.taskStatus === 1 ? '未开始' : '已超时')}}
+        </button>
+        <text wx:else class="signed">✓ {{item.mySignTime}} 已签到</text>
+      </view>
+    </view>
+  </view>
+</view>
